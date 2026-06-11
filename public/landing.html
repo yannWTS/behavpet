@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BehavPet - Gagnez du temps sur vos comptes-rendus. Dictée vocale, IA, suivi comportemental et exercices pour éducateurs canins.">
+    <meta name="theme-color" content="#0F766E">
+    <title>BehavPet – Logiciel pour éducateurs canins et comportementalistes</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0F766E;
+            --primary-dark: #0d5f56;
+            --primary-light: #14b8a6;
+            --accent: #D97706;
+            --accent-light: #fbbf24;
+            --bg: #ffffff;
+            --bg-alt: #F8FAFC;
+            --white: #ffffff;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--gray-800);
+            background: var(--bg);
+        }
+
+        h1, h2, h3, h4 { font-family: 'Lexend', sans-serif; }
+
+        a { text-decoration: none; color: inherit; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .container-narrow { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+        /* Header */
+        .header {
+            position: fixed; top: 0; left: 0; right: 0;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--gray-100);
+            z-index: 1000;
+        }
+
+        .header-inner {
+            display: flex; align-items: center; justify-content: space-between;
+            height: 72px;
+        }
+
+        .logo {
+            display: flex; align-items: center; gap: 12px;
+            font-family: 'Lexend', sans-serif;
+            font-weight: 700; font-size: 1.4rem;
+            color: var(--primary);
+        }
+
+        .logo-icon {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.2rem;
+        }
+
+        .nav { display: flex; align-items: center; gap: 32px; }
+
+        .nav-link { font-weight: 500; color: var(--gray-600); transition: color 0.2s; font-size: 0.95rem; }
+        .nav-link:hover { color: var(--primary); }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 10px 20px; border-radius: 8px;
+            font-weight: 600; font-size: 0.95rem;
+            cursor: pointer; transition: all 0.2s; border: none;
+        }
+
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: white; }
+        .btn-accent { background: var(--accent); color: white; }
+        .btn-accent:hover { background: #b45309; }
+
+        /* Hero */
+        .hero {
+            padding: 140px 0 80px;
+            background: linear-gradient(180deg, var(--bg) 0%, var(--bg-alt) 100%);
+        }
+
+        .hero-content {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(15, 118, 110, 0.1), rgba(20, 184, 166, 0.1));
+            color: var(--primary);
+            padding: 8px 16px; border-radius: 24px;
+            font-size: 0.85rem; font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-size: 2.75rem; font-weight: 700; line-height: 1.15;
+            color: var(--gray-900); margin-bottom: 20px;
+        }
+
+        .hero-title span { color: var(--primary); }
+
+        .hero-subtitle {
+            font-size: 1.15rem; color: var(--gray-600); margin-bottom: 32px;
+            max-width: 520px; line-height: 1.7;
+        }
+
+        .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+
+        .hero-benefits {
+            display: flex; flex-wrap: wrap; gap: 24px; margin-top: 40px;
+        }
+
+        .hero-benefit {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 0.95rem; color: var(--gray-600);
+        }
+
+        .hero-benefit-icon {
+            width: 32px; height: 32px; border-radius: 8px;
+            background: var(--primary); color: white;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        /* Demo Box */
+        .demo-box {
+            background: var(--white); border-radius: 20px;
+            padding: 32px; border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .demo-header {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .demo-title { font-weight: 600; color: var(--gray-800); }
+
+        .demo-counter {
+            background: var(--gray-800); color: white;
+            padding: 6px 14px; border-radius: 20px;
+            font-size: 0.85rem; font-weight: 600;
+        }
+
+        .demo-mic-container { text-align: center; margin: 32px 0; }
+
+        .demo-mic-btn {
+            width: 100px; height: 100px; border-radius: 50%;
+            background: var(--primary); border: none; color: white;
+            font-size: 2.5rem; cursor: pointer; transition: all 0.3s;
+            box-shadow: 0 8px 24px rgba(15, 118, 110, 0.35);
+        }
+
+        .demo-mic-btn:hover:not(:disabled) { transform: scale(1.05); }
+        .demo-mic-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .demo-mic-btn.recording {
+            animation: pulse 1.5s infinite;
+            background: var(--accent);
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.4); }
+            50% { box-shadow: 0 0 0 20px rgba(217, 119, 6, 0); }
+        }
+
+        .demo-status { text-align: center; color: var(--gray-500); font-size: 0.9rem; margin-top: 16px; }
+
+        .demo-transcript {
+            background: var(--gray-50); border-radius: 12px; padding: 16px;
+            margin: 16px 0; text-align: left;
+        }
+
+        .demo-transcript-label { font-size: 0.75rem; color: var(--gray-400); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .demo-transcript-text { color: var(--gray-700); font-style: italic; font-size: 0.95rem; }
+
+        .demo-result {
+            background: linear-gradient(135deg, rgba(15, 118, 110, 0.05), rgba(20, 184, 166, 0.05));
+            border-radius: 12px; padding: 20px;
+            margin-top: 20px; border: 1px solid rgba(15, 118, 110, 0.2);
+        }
+
+        .demo-result-header {
+            display: flex; align-items: center; gap: 8px;
+            margin-bottom: 16px; color: var(--primary); font-weight: 600;
+        }
+
+        .demo-result-section { margin-bottom: 12px; }
+        .demo-result-section:last-child { margin-bottom: 0; }
+
+        .demo-result-label { font-weight: 600; color: var(--gray-700); margin-bottom: 4px; font-size: 0.85rem; }
+        .demo-result-content { color: var(--gray-600); font-size: 0.9rem; }
+
+        .demo-loading {
+            display: flex; align-items: center; justify-content: center; gap: 12px; padding: 20px;
+            color: var(--gray-600);
+        }
+
+        .spinner {
+            width: 20px; height: 20px;
+            border: 2px solid var(--gray-200); border-top-color: var(--primary);
+            border-radius: 50%; animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Problem/Solution */
+        .problem-solution { padding: 80px 0; background: var(--white); }
+
+        .problem-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+        }
+
+        .problem-content h2 { font-size: 2rem; color: var(--gray-900); margin-bottom: 20px; }
+        .problem-content p { color: var(--gray-600); margin-bottom: 16px; font-size: 1.05rem; }
+
+        .problem-list { list-style: none; }
+        .problem-list li {
+            display: flex; align-items: flex-start; gap: 12px;
+            padding: 12px 0; border-bottom: 1px solid var(--gray-100);
+        }
+        .problem-list li:last-child { border-bottom: none; }
+        .problem-icon { color: var(--gray-400); font-size: 1.2rem; }
+        .problem-text { color: var(--gray-600); }
+
+        .solution-visual {
+            background: var(--gray-50); border-radius: 20px; padding: 40px;
+            border: 1px solid var(--gray-200);
+        }
+
+        .solution-item {
+            display: flex; align-items: center; gap: 16px;
+            padding: 16px; background: var(--white); border-radius: 12px;
+            margin-bottom: 12px; box-shadow: var(--shadow);
+        }
+        .solution-item:last-child { margin-bottom: 0; }
+        .solution-icon {
+            width: 48px; height: 48px; border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white; display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem;
+        }
+        .solution-text h4 { font-weight: 600; color: var(--gray-800); margin-bottom: 4px; }
+        .solution-text p { color: var(--gray-500); font-size: 0.9rem; }
+
+        /* Features */
+        .features { padding: 80px 0; background: var(--bg-alt); }
+
+        .section-header { text-align: center; max-width: 640px; margin: 0 auto 48px; }
+        .section-label {
+            display: inline-block; background: var(--primary); color: white;
+            padding: 6px 16px; border-radius: 20px;
+            font-size: 0.8rem; font-weight: 600; margin-bottom: 16px;
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+
+        .section-title { font-size: 2.25rem; font-weight: 700; color: var(--gray-900); margin-bottom: 12px; }
+        .section-subtitle { font-size: 1.1rem; color: var(--gray-600); }
+
+        .features-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: var(--white); border-radius: 16px;
+            padding: 28px; box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--gray-100);
+        }
+
+        .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+        .feature-icon {
+            width: 52px; height: 52px; border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white; display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem; margin-bottom: 20px;
+        }
+
+        .feature-title { font-size: 1.05rem; font-weight: 600; color: var(--gray-900); margin-bottom: 8px; }
+        .feature-desc { color: var(--gray-600); font-size: 0.95rem; line-height: 1.6; }
+
+        /* Pricing */
+        .pricing { padding: 80px 0; background: var(--white); }
+
+        .pricing-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 24px; margin-top: 48px;
+        }
+
+        .pricing-card {
+            background: var(--white); border: 2px solid var(--gray-200);
+            border-radius: 20px; padding: 36px 28px;
+            position: relative; transition: all 0.3s;
+        }
+
+        .pricing-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+        .pricing-card.featured {
+            border-color: var(--primary); box-shadow: var(--shadow-lg);
+            transform: scale(1.03);
+        }
+
+        .pricing-badge {
+            position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+            background: var(--accent); color: white;
+            padding: 6px 20px; border-radius: 20px;
+            font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+
+        .pricing-name { font-size: 1.2rem; font-weight: 700; color: var(--gray-900); margin-bottom: 8px; }
+        .pricing-price { font-size: 2.75rem; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+        .pricing-price span { font-size: 1rem; font-weight: 500; color: var(--gray-500); }
+        .pricing-desc { color: var(--gray-600); margin-bottom: 24px; font-size: 0.9rem; }
+
+        .pricing-features { list-style: none; margin-bottom: 28px; }
+        .pricing-features li {
+            display: flex; align-items: center; gap: 12px;
+            padding: 10px 0; color: var(--gray-700); font-size: 0.9rem;
+        }
+        .pricing-features li::before { content: "✓"; color: var(--primary); font-weight: 700; }
+        .pricing-features li.disabled { color: var(--gray-400); }
+        .pricing-features li.disabled::before { content: "✗"; color: var(--gray-400); }
+
+        .pricing-cta { width: 100%; }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0; background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+
+        .cta-content { max-width: 640px; margin: 0 auto; text-align: center; }
+
+        .cta-title { font-size: 2.25rem; font-weight: 700; margin-bottom: 16px; }
+        .cta-subtitle { font-size: 1.1rem; opacity: 0.9; margin-bottom: 32px; }
+
+        .cta-features {
+            display: flex; justify-content: center; gap: 32px; margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+        .cta-feature { display: flex; align-items: center; gap: 8px; font-size: 0.95rem; }
+        .cta-feature::before { content: "✓"; }
+
+        .cta-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+        /* Footer */
+        .footer { padding: 48px 0; background: var(--gray-900); color: var(--gray-400); }
+
+        .footer-inner {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 24px;
+        }
+
+        .footer-logo { color: white; margin-bottom: 8px; }
+        .footer-desc { font-size: 0.9rem; max-width: 300px; }
+
+        .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+        .footer-link { color: var(--gray-400); transition: color 0.2s; font-size: 0.9rem; }
+        .footer-link:hover { color: var(--white); }
+
+        .footer-bottom {
+            margin-top: 32px; padding-top: 24px;
+            border-top: 1px solid var(--gray-800);
+            text-align: center; font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content, .problem-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero-subtitle, .problem-content p { margin-left: auto; margin-right: auto; }
+            .hero-cta, .hero-benefits { justify-content: center; }
+            .features-grid, .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+            .pricing-card.featured { transform: none; }
+        }
+
+        @media (max-width: 768px) {
+            .nav { display: none; }
+            .hero-title { font-size: 2.25rem; }
+            .section-title { font-size: 1.75rem; }
+            .features-grid, .pricing-grid { grid-template-columns: 1fr; }
+            .footer-inner { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon">🐕</div>
+                BehavPet
+            </a>
+            <nav class="nav">
+                <a href="#probleme" class="nav-link">Le problème</a>
+                <a href="#fonctionnalites" class="nav-link">Fonctionnalités</a>
+                <a href="#tarifs" class="nav-link">Tarifs</a>
+                <a href="/auth" class="btn btn-outline">Se connecter</a>
+                <a href="#inscription" class="btn btn-primary">Essai gratuit</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <span class="hero-tag">Pour éducateurs canins & comportementalistes</span>
+                    <h1 class="hero-title">
+                        Gagnez du temps sur vos <span>comptes-rendus</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Dictée vocale, comptes‑rendus IA, programmes éducatifs, facturation – tout ce dont vous avez besoin.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#inscription" class="btn btn-primary">Commencer gratuitement</a>
+                        <a href="#demo" class="btn btn-outline">Voir la démo</a>
+                    </div>
+                    <div class="hero-benefits">
+                        <div class="hero-benefit">
+                            <span class="hero-benefit-icon">✓</span>
+                            5 dictées offertes/mois
+                        </div>
+                        <div class="hero-benefit">
+                            <span class="hero-benefit-icon">✓</span>
+                            Sans carte bancaire
+                        </div>
+                        <div class="hero-benefit">
+                            <span class="hero-benefit-icon">✓</span>
+                            Cancel anytime
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="demo-box" id="demo">
+                        <div class="demo-header">
+                            <span class="demo-title">Testez la dictée vocale</span>
+                            <span class="demo-counter" id="demoCounter">Restants : <span id="remainingTrials">3</span>/3</span>
+                        </div>
+                        <div class="demo-mic-container">
+                            <button class="demo-mic-btn" id="demoMicBtn">🎤</button>
+                            <p class="demo-status" id="demoStatus">Cliquez et dictez vos observations</p>
+                        </div>
+                        <div class="demo-transcript" id="transcriptBox" style="display: none;">
+                            <div class="demo-transcript-label">Votre dictée</div>
+                            <p class="demo-transcript-text" id="transcriptText"></p>
+                        </div>
+                        <div class="demo-loading" id="loadingBox" style="display: none;">
+                            <div class="spinner"></div>
+                            <span>Génération du rapport...</span>
+                        </div>
+                        <div class="demo-result" id="resultBox" style="display: none;">
+                            <div class="demo-result-header">
+                                <span>✓</span> Rapport généré automatiquement
+                            </div>
+                            <div class="demo-result-section">
+                                <div class="demo-result-label">Observations</div>
+                                <div class="demo-result-content" id="resultObservations"></div>
+                            </div>
+                            <div class="demo-result-section">
+                                <div class="demo-result-label">Points à travailler</div>
+                                <div class="demo-result-content" id="resultATravailler"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem / Solution -->
+    <section class="problem-solution" id="probleme">
+        <div class="container">
+            <div class="problem-grid">
+                <div class="problem-content">
+                    <h2>Vous perdez un temps précieux</h2>
+                    <p>Entre les séances, les comptes-rendus, le suivi des propriétaires... difficile de tout gérer sans y laisser des heures.</p>
+                    <ul class="problem-list">
+                        <li>
+                            <span class="problem-icon">⏱️</span>
+                            <span class="problem-text">2h/jour à rédiger des rapports</span>
+                        </li>
+                        <li>
+                            <span class="problem-icon">📝</span>
+                            <span class="problem-text">Notes illisibles ou oubliées</span>
+                        </li>
+                        <li>
+                            <span class="problem-icon">📊</span>
+                            <span class="problem-text">Pas de visibilité sur l'évolution</span>
+                        </li>
+                        <li>
+                            <span class="problem-icon">📧</span>
+                            <span class="problem-text">Communication laborieuse avec les maîtres</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="solution-visual">
+                    <div class="solution-item">
+                        <div class="solution-icon">🎤</div>
+                        <div class="solution-text">
+                            <h4>Dictée vocale</h4>
+                            <p>Parlez naturellement, on s'occupe du reste</p>
+                        </div>
+                    </div>
+                    <div class="solution-item">
+                        <div class="solution-icon">🤖</div>
+                        <div class="solution-text">
+                            <h4>IA structurante</h4>
+                            <p>Transformez vos mots en données exploitables</p>
+                        </div>
+                    </div>
+                    <div class="solution-item">
+                        <div class="solution-icon">📈</div>
+                        <div class="solution-text">
+                            <h4>Suivi visuel</h4>
+                            <p>Graphiques d'évolution pour chaque chien</p>
+                        </div>
+                    </div>
+                    <div class="solution-item">
+                        <div class="solution-icon">💬</div>
+                        <div class="solution-text">
+                            <h4>Communication maître</h4>
+                            <p>Exercices et rappels automatisés</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="fonctionnalites">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Fonctionnalités</span>
+                <h2 class="section-title">Tout pour gérer vos suivis pro</h2>
+                <p class="section-subtitle">Une solution pensée pour simplifier votre quotidien</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎤</div>
+                    <h3 class="feature-title">Dictée vocale</h3>
+                    <p class="feature-desc">Dictez vos observations pendant ou après la séance. L'IA structure automatiquement.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📋</div>
+                    <h3 class="feature-title">Fiches clients</h3>
+                    <p class="feature-desc">Dossiers complets avec photo, antécédents, historique des séances.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Suivi comportemental</h3>
+                    <p class="feature-desc">Évaluez et visualisez l'évolution de chaque cas avec des graphiques.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📄</div>
+                    <h3 class="feature-title">Comptes-rendus auto</h3>
+                    <p class="feature-desc">Générez des rapports prêts à envoyer aux maîtres ou au vétérinaire.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🏋️</div>
+                    <h3 class="feature-title">Programmes & exercices</h3>
+                    <p class="feature-desc">Créez des programmes par phases avec objectifs. Templates prêts à l'emploi.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📅</div>
+                    <h3 class="feature-title">Agenda & rappels</h3>
+                    <p class="feature-desc">Planifiez vos rendez-vous et envoyez des rappels automatiques.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="tarifs">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Tarifs</span>
+                <h2 class="section-title">Simple et transparent</h2>
+                <p class="section-subtitle">Commencez gratuitement, évoluez selon vos besoins</p>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3 class="pricing-name">Freemium</h3>
+                    <div class="pricing-price">0€ <span>/mois</span></div>
+                    <p class="pricing-desc">Pour découvrir BehavPet</p>
+                    <ul class="pricing-features">
+                        <li>5 dictées IA / mois</li>
+                        <li>3 chiens maximum</li>
+                        <li>Export PDF</li>
+                        <li class="disabled">Programmes par phases</li>
+                        <li class="disabled">Facturation</li>
+                        <li class="disabled">Rappels email</li>
+                    </ul>
+                    <button class="btn btn-outline pricing-cta" onclick="window.location.href='/auth'">Commencer</button>
+                </div>
+
+                <div class="pricing-card featured">
+                    <span class="pricing-badge">Recommandé</span>
+                    <h3 class="pricing-name">Pro</h3>
+                    <div class="pricing-price">19€ <span>/mois</span></div>
+                    <p class="pricing-desc">Pour les professionnels</p>
+                    <ul class="pricing-features">
+                        <li>Dictées illimitées</li>
+                        <li>Chiens illimités</li>
+                        <li>Export PDF</li>
+                        <li>Programmes par phases</li>
+                        <li>Facturation</li>
+                        <li>Rappels email</li>
+                    </ul>
+                    <button class="btn btn-primary pricing-cta" onclick="window.location.href='/auth'">Essai gratuit</button>
+                </div>
+
+                <div class="pricing-card">
+                    <h3 class="pricing-name">Sociétés</h3>
+                    <div class="pricing-price">59€ <span>/mois</span></div>
+                    <p class="pricing-desc">Pour les structures</p>
+                    <ul class="pricing-features">
+                        <li>Tout en Pro</li>
+                        <li>Multi-structures</li>
+                        <li>API dédiée</li>
+                        <li>Support prioritaire</li>
+                        <li>Formation incluse</li>
+                        <li>SLA garanti</li>
+                    </ul>
+                    <button class="btn btn-outline pricing-cta" onclick="window.location.href='/auth'">Nous contacter</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section" id="inscription">
+        <div class="container cta-content">
+            <h2 class="cta-title">Prêt à simplifier votre quotidien ?</h2>
+            <p class="cta-subtitle">
+                Rejoignez les éducateurs qui ont transformé leur gestion.<br>
+                Aucune carte bancaire requise.
+            </p>
+            <div class="cta-features">
+                <span class="cta-feature">Installation en 2 min</span>
+                <span class="cta-feature">Support réactif</span>
+                <span class="cta-feature">Cancel anytime</span>
+            </div>
+            <div class="cta-cta">
+                <a href="/auth" class="btn" style="background: white; color: var(--primary);">Créer mon compte gratuit</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div>
+                    <a href="#" class="logo footer-logo">
+                        <div class="logo-icon">🐕</div>
+                        BehavPet
+                    </a>
+                    <p class="footer-desc">Logiciel pour éducateurs canins et comportementalistes. Gagnez du temps sur vos comptes-rendus.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Fonctionnalités</a>
+                    <a href="#tarifs" class="footer-link">Tarifs</a>
+                    <a href="#" class="footer-link">Mentions légales</a>
+                    <a href="#" class="footer-link">CGU</a>
+                    <a href="mailto:contact@behavpet.fr" class="footer-link">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 BehavPet. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Demo Interactive Script
+        const MAX_TRIALS = 3;
+        let remainingTrials = MAX_TRIALS;
+        let isRecording = false;
+        let recognition = null;
+
+        function loadTrials() {
+            const saved = localStorage.getItem('behavpet_demo_trials');
+            if (saved !== null) remainingTrials = parseInt(saved, 10);
+            updateTrialDisplay();
+        }
+
+        function saveTrials() {
+            localStorage.setItem('behavpet_demo_trials', remainingTrials.toString());
+        }
+
+        function updateTrialDisplay() {
+            const remainingSpan = document.getElementById('remainingTrials');
+            const micBtn = document.getElementById('demoMicBtn');
+            remainingSpan.textContent = remainingTrials;
+
+            if (remainingTrials <= 0) {
+                micBtn.disabled = true;
+                document.getElementById('demoStatus').textContent = 'Crédits épuisés - Créez un compte pour continuer';
+            }
+        }
+
+        function initSpeechRecognition() {
+            if ('webkitSpeechRecognition' in window) {
+                recognition = new webkitSpeechRecognition();
+            } else if ('SpeechRecognition' in window) {
+                recognition = new SpeechRecognition();
+            } else {
+                return null;
+            }
+
+            recognition.continuous = false;
+            recognition.interimResults = true;
+            recognition.lang = 'fr-FR';
+
+            recognition.onresult = function(event) {
+                const transcript = Array.from(event.results)
+                    .map(result => result[0].transcript)
+                    .join('');
+                document.getElementById('transcriptText').textContent = transcript;
+                document.getElementById('transcriptBox').style.display = 'block';
+            };
+
+            recognition.onend = function() {
+                isRecording = false;
+                const btn = document.getElementById('demoMicBtn');
+                btn.classList.remove('recording');
+                btn.textContent = '🎤';
+                const transcript = document.getElementById('transcriptText').textContent;
+                if (transcript && transcript.trim().length > 10) generateReport(transcript);
+            };
+
+            recognition.onerror = function(event) {
+                isRecording = false;
+                const btn = document.getElementById('demoMicBtn');
+                btn.classList.remove('recording');
+                btn.textContent = '🎤';
+            };
+
+            return recognition;
+        }
+
+        function toggleRecording() {
+            if (!recognition) recognition = initSpeechRecognition();
+            if (!recognition) {
+                document.getElementById('demoStatus').textContent = 'Dictée non supportée - Utilisez Chrome ou Edge';
+                return;
+            }
+
+            if (isRecording) {
+                recognition.stop();
+            } else {
+                if (remainingTrials <= 0) return;
+                document.getElementById('transcriptBox').style.display = 'none';
+                document.getElementById('resultBox').style.display = 'none';
+                document.getElementById('transcriptText').textContent = '';
+                document.getElementById('demoStatus').textContent = 'Parlez maintenant...';
+
+                try {
+                    recognition.start();
+                    isRecording = true;
+                    const btn = document.getElementById('demoMicBtn');
+                    btn.classList.add('recording');
+                    btn.textContent = '⏹️';
+                } catch (e) {}
+            }
+        }
+
+        async function generateReport(transcript) {
+            document.getElementById('loadingBox').style.display = 'flex';
+            document.getElementById('demoStatus').textContent = 'Génération du rapport...';
+            remainingTrials--;
+            saveTrials();
+            updateTrialDisplay();
+
+            await new Promise(resolve => setTimeout(resolve, 1500));
+
+            const lower = transcript.toLowerCase();
+            let observations = 'Comportement général calme et réceptif. ';
+            let aTravailler = '';
+
+            if (lower.includes('tir') || lower.includes('tirait')) aTravailler += 'Tir en laisse à travailler. ';
+            if (lower.includes('aboyer') || lower.includes('aboie')) aTravailler += 'Réactivité aux stimuli. ';
+            if (lower.includes('sociabilis')) observations += 'Bonne sociabilisation observée. ';
+            if (lower.includes('calme')) observations += 'Reste calme durant les exercices. ';
+            if (!aTravailler) aTravailler = 'Points à renforcer lors des prochaines séances.';
+
+            document.getElementById('loadingBox').style.display = 'none';
+            document.getElementById('demoStatus').textContent = 'Rapport généré !';
+            document.getElementById('resultObservations').textContent = observations;
+            document.getElementById('resultATravailler').textContent = aTravailler;
+            document.getElementById('resultBox').style.display = 'block';
+        }
+
+        document.getElementById('demoMicBtn').addEventListener('click', toggleRecording);
+        document.addEventListener('DOMContentLoaded', loadTrials);
+    </script>
+</body>
+</html>
